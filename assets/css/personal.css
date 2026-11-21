@@ -1,18 +1,21 @@
 /* Chinese content and accessibility adjustments to Luka Homepage. */
 :root,
 [data-theme="light"] {
+  --luka-bg: #ffffff;
   --luka-accent: #a95735;
   --luka-secondary: #746c5e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --luka-bg: #1a1917;
     --luka-accent: #e28a67;
     --luka-secondary: #aaa296;
   }
 }
 
 [data-theme="dark"] {
+  --luka-bg: #1a1917;
   --luka-accent: #e28a67;
   --luka-secondary: #aaa296;
 }
@@ -89,6 +92,11 @@ body.theme-luka .site-name {
   letter-spacing: 0.08em;
 }
 
+body.theme-luka .image.avatar img {
+  aspect-ratio: 1;
+  object-position: 50% 55%;
+}
+
 body.theme-luka .english-name {
   margin: 7px 0 18px;
   font-family: Georgia, "Times New Roman", serif;
@@ -140,19 +148,8 @@ body.theme-luka .education-card + .education-card {
   margin-top: 26px;
 }
 
-body.theme-luka .school-mark {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--luka-border);
-  border-radius: 12px;
-  color: var(--luka-accent);
-  font-family: "Songti SC", SimSun, serif;
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1;
+body.theme-luka .institution-logo {
+  object-fit: contain;
 }
 
 body.theme-luka .exp-title {
@@ -166,6 +163,10 @@ body.theme-luka .exp-detail {
   font-size: 16px;
 }
 
+body.theme-luka .advisor-link {
+  white-space: nowrap;
+}
+
 body.theme-luka .exp-period {
   margin-top: 3px;
   font-size: 14px;
@@ -175,8 +176,7 @@ body.theme-luka #projects .section-body {
   min-height: 12px;
 }
 
-body.theme-luka .site-footer p,
-body.theme-luka .template-credit {
+body.theme-luka .site-footer p {
   font-size: 14px;
 }
 
@@ -208,13 +208,6 @@ body.theme-luka .template-credit {
 
   body.theme-luka .nav-right {
     gap: 14px;
-  }
-
-  body.theme-luka .school-mark {
-    width: 44px;
-    height: 44px;
-    flex-basis: 44px;
-    font-size: 15px;
   }
 
   body.theme-luka .research-interests {

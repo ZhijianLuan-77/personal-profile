@@ -16,8 +16,9 @@
 ## 更新内容
 
 - `index.html`：个人简介、教育经历、邮箱和项目。
-- `assets/img/avatar.svg`：当前的 ZL 字母头像。可替换为个人照片，并同步修改 `index.html` 中的图片路径。
-- `assets/css/personal.css`：中文字体、配色及手机显示细节。
+- `assets/img/avatar-photo.png`：个人照片，页面按 1:1 比例居中裁剪为圆形头像；原始照片保持不变。
+- `assets/img/dlmu-emblem.svg`、`assets/img/hust-emblem.png`：两校官方网站提供的校徽，等比显示。
+- `assets/css/personal.css`：中文字体、纯白浅色背景、头像裁剪位置及手机显示细节。
 - `assets/js/theme.js`：深色模式切换与偏好保存。
 - 项目栏目按当前要求留空，后续可直接在 `id="projects"` 的 `section-body` 中加入内容。
 
@@ -25,7 +26,7 @@
 
 ## 模板与许可
 
-保留 Luka Homepage Template 的暖色风格、侧栏布局及页面署名。原模板样式取自提交 `41cba0881dd0911624f3006a593120e071676686`。
+沿用 Luka Homepage Template 的侧栏布局，并采用纯白浅色背景。原模板样式取自提交 `41cba0881dd0911624f3006a593120e071676686`。
 
 原模板许可完整保留于 [LICENSE.md](LICENSE.md)。
 
