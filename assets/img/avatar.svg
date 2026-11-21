@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Avatar placeholder">
-  <rect width="240" height="240" rx="120" fill="#f3eee7"/>
-  <circle cx="120" cy="92" r="42" fill="#c2714f"/>
-  <path d="M52 206c10-39 39-60 68-60s58 21 68 60" fill="#d8b29f"/>
-  <text x="120" y="226" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" fill="#7d6658">Your Photo</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" viewBox="0 0 440 440" role="img" aria-labelledby="title">
+  <title id="title">Zhijian Luan 的 ZL 字母头像</title>
+  <defs><clipPath id="circle"><circle cx="220" cy="220" r="220"/></clipPath></defs>
+  <g clip-path="url(#circle)">
+    <rect width="440" height="440" fill="#eee7dc"/>
+    <circle cx="345" cy="70" r="164" fill="#e5d6c5"/>
+    <circle cx="50" cy="414" r="200" fill="#dfc8b7"/>
+    <circle cx="220" cy="220" r="185" fill="none" stroke="#b97757" stroke-opacity=".35" stroke-width="1.5"/>
+    <text x="220" y="262" text-anchor="middle" fill="#8e4c31" font-family="Georgia, 'Times New Roman', serif" font-size="136" letter-spacing="-8">ZL</text>
+  </g>
 </svg>
+

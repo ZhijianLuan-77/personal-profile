@@ -1,33 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name - Homepage</title>
-  <meta name="description" content="A minimal academic homepage template for researchers, students, and creators.">
-  <meta name="keywords" content="academic homepage, personal website, portfolio, researcher, student">
+  <meta name="color-scheme" content="light dark">
+  <title>栾智健 · Zhijian Luan</title>
+  <meta name="description" content="栾智健的个人主页。大连海事大学本科生，已获华中科技大学管理学院研究生推免录取资格，关注组合优化、数学规划与分解算法。">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
-  <script src="https://kit.fontawesome.com/a860a211d3.js" crossorigin="anonymous"></script>
-
-  <link rel="stylesheet" href="assets/css/font_sans_serif.css">
+  <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/theme-luka.css">
+  <link rel="stylesheet" href="assets/css/personal.css">
 </head>
 <body class="theme-luka">
-  <nav class="top-nav">
+  <a class="skip-link" href="#main-content">跳转到正文</a>
+  <nav class="top-nav" aria-label="页面导航">
     <div class="nav-container">
-      <div class="nav-left">
-        <a href="./">Home</a>
-      </div>
+      <div class="nav-left"><a href="./" aria-label="栾智健的主页">栾智健</a></div>
       <div class="nav-right">
-        <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
-          <i class="fa-solid fa-moon"></i>
+        <a href="#about">关于</a>
+        <a href="#education">教育</a>
+        <a href="#projects">项目</a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式" aria-pressed="false" hidden>
+          <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.2A8.8 8.8 0 0 1 10.8 3.2 8.8 8.8 0 1 0 20.8 13.2Z"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
       </div>
     </div>
@@ -36,183 +31,85 @@
   <div class="wrapper">
     <header class="sidebar">
       <div class="profile-card">
-        <a class="image avatar">
-          <img src="assets/img/avatar.svg" alt="Profile avatar">
-        </a>
-
-        <h1 class="site-name">Your Name</h1>
-        <p class="site-email">your.email@example.com</p>
+        <div class="image avatar">
+          <img src="assets/img/avatar.svg" alt="栾智健的 ZL 字母头像" width="220" height="220">
+        </div>
+        <h1 class="site-name">栾智健</h1>
+        <p class="english-name" lang="en">Zhijian Luan</p>
+        <p class="profile-role">本科生 · 大连海事大学</p>
+        <p class="profile-school">交通运输工程学院</p>
+        <p class="site-email"><a href="mailto:luanzhijian2005@163.com">luanzhijian2005@163.com</a></p>
 
         <div class="social-icons">
-          <a href="mailto:your.email@example.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
-          <a href="https://scholar.google.com/" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-          <a href="https://github.com/yourname" title="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="https://www.linkedin.com/" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-          <a href="https://yourblog.example.com" title="Blog"><i class="fa-solid fa-rss"></i></a>
-        </div>
-
-        <div class="visitor-card">
-          <div class="visitor-card-title">Visitor Map</div>
-          <div class="visitor-card-body">
-            Replace this card with your own ClustrMaps image or analytics widget.
-          </div>
+          <a href="mailto:luanzhijian2005@163.com" title="发送邮件" aria-label="发送邮件给栾智健">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+          <a href="https://github.com/ZhijianLuan-77" title="GitHub" aria-label="栾智健的 GitHub" rel="me">
+            <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.6 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.4.1-2.9 0 0 1-.3 3.1 1.1a10.8 10.8 0 0 1 5.6 0C17 5 18 5.3 18 5.3c.6 1.5.2 2.6.1 2.9.8.8 1.2 1.8 1.2 3 0 4.3-2.7 5.3-5.3 5.6.5.4.8 1.1.8 2.2v2.9c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          </a>
         </div>
       </div>
     </header>
 
-    <section class="content">
-      <div class="section" id="about">
-        <h2 class="section-title">About Me</h2>
+    <main class="content" id="main-content">
+      <section class="section visible" id="about" aria-labelledby="about-title">
+        <h2 class="section-title" id="about-title">关于我</h2>
         <div class="section-body">
-          <p>Hello! I am <strong>Your Name</strong>, a student / researcher / engineer working on topics that matter to you. This template is designed to make personal academic websites clean, readable, and easy to adapt.</p>
-          <p>You can use this section to briefly introduce your background, research interests, and current affiliations. Keep it concise and personal.</p>
-          <p><strong><a href="#" target="_blank" rel="noopener">Download my CV</a></strong> (replace this link with your resume)</p>
+          <p>你好，我是<strong>栾智健</strong>。目前就读于<strong>大连海事大学交通运输工程学院</strong>，是 2023 级本科生，师从<strong>刘保利</strong>老师。我已获得<strong>华中科技大学管理学院</strong>的研究生推免录取资格，预计于 2027 年入学。</p>
+          <p>我关注<strong>优化方法在组合问题中的应用</strong>，尤其对数学规划、分解算法与启发式算法感兴趣。近期的研究实践主要围绕港口调度与海洋垃圾清理等场景，探索资源配置、路径规划与任务调度问题的建模和求解。</p>
         </div>
-      </div>
+      </section>
 
-      <div class="section" id="education">
-        <h2 class="section-title">Education</h2>
+      <section class="section visible" id="research" aria-labelledby="research-title">
+        <h2 class="section-title" id="research-title">研究兴趣</h2>
         <div class="section-body">
-          <div class="card">
+          <ul class="research-interests">
+            <li>组合优化</li>
+            <li>数学规划与分解算法</li>
+            <li>启发式与元启发式算法</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section visible" id="education" aria-labelledby="education-title">
+        <h2 class="section-title" id="education-title">教育经历</h2>
+        <div class="section-body">
+          <div class="card education-card">
             <div class="experience-item">
-              <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
+              <div class="school-mark" aria-hidden="true">海事</div>
               <div class="experience-content">
-                <p class="exp-title"><strong>Your University</strong></p>
-                <p class="exp-detail">B.S. / M.S. / Ph.D. in Your Major</p>
-                <p class="exp-period">2022 - 2026</p>
+                <h3 class="exp-title">大连海事大学</h3>
+                <p class="exp-detail">交通运输工程学院 · 本科在读</p>
+                <p class="exp-detail">导师：刘保利</p>
+                <p class="exp-period"><time datetime="2023">2023</time>–<time datetime="2027">2027</time></p>
+              </div>
+            </div>
+          </div>
+          <div class="card education-card">
+            <div class="experience-item">
+              <div class="school-mark" aria-hidden="true">华科</div>
+              <div class="experience-content">
+                <h3 class="exp-title">华中科技大学</h3>
+                <p class="exp-detail">管理学院 · 研究生（推免录取）</p>
+                <p class="exp-period"><time datetime="2027">2027</time>–<time datetime="2030">2030</time>（预计）</p>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="section" id="experience">
-        <h2 class="section-title">Experience</h2>
-        <div class="section-body">
-          <div class="card timeline-item">
-            <div class="experience-item">
-              <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
-              <div class="experience-content">
-                <p class="exp-title"><strong>Research Lab / Company Name</strong></p>
-                <p class="exp-detail">Research Intern / Engineer / Assistant</p>
-                <p class="exp-detail"><em>Advisor:</em> Prof. / Dr. Name</p>
-                <p class="exp-period">2025 - Present</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="card timeline-item">
-            <div class="experience-item">
-              <img src="assets/img/institution.svg" alt="Institution logo" class="institution-logo">
-              <div class="experience-content">
-                <p class="exp-title"><strong>Previous Institution</strong></p>
-                <p class="exp-detail">Research Intern / Teaching Assistant</p>
-                <p class="exp-detail"><em>Advisor:</em> Prof. / Dr. Name</p>
-                <p class="exp-period">2024 - 2025</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section" id="projects">
-        <h2 class="section-title">Projects</h2>
-        <div class="section-body">
-          <div class="card project-card">
-            <a href="https://github.com/yourname/project-name">Project Name</a>: A short one-line summary describing what this project does and why it matters.
-          </div>
-        </div>
-      </div>
-
-      <div class="section" id="publications">
-        <h2 class="section-title">Publications</h2>
-        <div class="section-body">
-          <div class="publications">
-            <ol class="bibliography">
-              <li>
-                <div class="pub-row">
-                  <div class="pub-content">
-                    <div class="title">Paper Title Goes Here</div>
-                    <div class="author"><strong>Your Name</strong>, Coauthor A, Coauthor B</div>
-                    <div class="periodical"><em><strong>Conference / Journal / arXiv</strong></em></div>
-                    <div class="links">
-                      <a href="#">Paper</a> / <a href="#">Code</a> / <a href="#">Project</a>
-                    </div>
-                  </div>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
-      <div class="section" id="awards">
-        <h2 class="section-title">Awards</h2>
-        <div class="section-body">
-          <div class="awards-grid">
-            <div class="award-item">
-              <span class="award-icon">🏅</span>
-              <div class="award-text"><strong>Award Name</strong></div>
-            </div>
-            <div class="award-item">
-              <span class="award-icon">🥇</span>
-              <div class="award-text"><strong>Competition / Scholarship / Honor</strong></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <section class="section visible" id="projects" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">项目</h2>
+        <div class="section-body"></div>
+      </section>
+    </main>
 
     <footer class="site-footer">
-      <p>
-        &copy; 2026 Your Name. All rights reserved.
-        <br>
-        <span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by <a href="https://wzsyyh.github.io/">Yuheng Yang</a></span>
+      <p>&copy; 2026 栾智健 · Zhijian Luan<br>
+        <span class="template-credit">基于 <a href="https://github.com/wzsyyh/luka-homepage-template" lang="en">Luka Homepage Template</a> · <a href="https://wzsyyh.github.io/" lang="en">Yuheng Yang</a></span>
       </p>
     </footer>
   </div>
-
-  <script src="assets/js/scale.fix.js"></script>
-  <script>
-    (function() {
-      const themeToggle = document.getElementById('themeToggle');
-      const icon = themeToggle.querySelector('i');
-
-      function setTheme(isDark) {
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        icon.classList.toggle('fa-sun', isDark);
-        icon.classList.toggle('fa-moon', !isDark);
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      }
-
-      const savedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      setTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
-
-      themeToggle.addEventListener('click', function() {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        setTheme(!isDark);
-      });
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.section').forEach(function(el) {
-          observer.observe(el);
-        });
-      } else {
-        document.querySelectorAll('.section').forEach(function(el) {
-          el.classList.add('visible');
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
+

@@ -1,0 +1,238 @@
+/* Chinese content and accessibility adjustments to Luka Homepage. */
+:root,
+[data-theme="light"] {
+  --luka-accent: #a95735;
+  --luka-secondary: #746c5e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --luka-accent: #e28a67;
+    --luka-secondary: #aaa296;
+  }
+}
+
+[data-theme="dark"] {
+  --luka-accent: #e28a67;
+  --luka-secondary: #aaa296;
+}
+
+body.theme-luka {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.9;
+}
+
+body.theme-luka a:focus-visible,
+body.theme-luka button:focus-visible {
+  outline: 2px solid var(--luka-accent);
+  outline-offset: 5px;
+}
+
+body.theme-luka .skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 8px 16px;
+  background: var(--luka-bg);
+  border: 1px solid var(--luka-accent);
+  border-radius: 4px;
+}
+
+body.theme-luka .skip-link:focus {
+  top: 10px;
+}
+
+body.theme-luka .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+body.theme-luka .nav-right > a {
+  font-size: 14px;
+  color: var(--luka-secondary);
+}
+
+body.theme-luka .nav-right > a:hover {
+  color: var(--luka-accent);
+}
+
+body.theme-luka .theme-toggle svg,
+body.theme-luka .social-icons svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+body.theme-luka .social-icons .github-icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+body.theme-luka .theme-sun,
+[data-theme="dark"] body.theme-luka .theme-moon {
+  display: none;
+}
+
+[data-theme="dark"] body.theme-luka .theme-sun {
+  display: inline-block;
+}
+
+body.theme-luka .site-name {
+  font-size: 30px;
+  letter-spacing: 0.08em;
+}
+
+body.theme-luka .english-name {
+  margin: 7px 0 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--luka-secondary);
+  font-size: 19px;
+  letter-spacing: 0.025em;
+}
+
+body.theme-luka .profile-role {
+  margin: 0;
+  font-size: 16px;
+}
+
+body.theme-luka .profile-school {
+  margin: 2px 0 16px;
+  color: var(--luka-secondary);
+  font-size: 14px;
+}
+
+body.theme-luka .site-email {
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+body.theme-luka .section {
+  scroll-margin-top: 90px;
+}
+
+body.theme-luka .section-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+body.theme-luka .research-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0;
+  padding-left: 1.15em;
+}
+
+body.theme-luka .research-interests li::marker {
+  color: var(--luka-accent);
+}
+
+body.theme-luka .education-card + .education-card {
+  margin-top: 26px;
+}
+
+body.theme-luka .school-mark {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--luka-border);
+  border-radius: 12px;
+  color: var(--luka-accent);
+  font-family: "Songti SC", SimSun, serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body.theme-luka .exp-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+body.theme-luka .exp-detail {
+  font-size: 16px;
+}
+
+body.theme-luka .exp-period {
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+body.theme-luka #projects .section-body {
+  min-height: 12px;
+}
+
+body.theme-luka .site-footer p,
+body.theme-luka .template-credit {
+  font-size: 14px;
+}
+
+@media (max-width: 1120px) and (min-width: 1081px) {
+  body.theme-luka .sidebar {
+    left: 0;
+  }
+}
+
+@media (max-width: 1080px) {
+  body.theme-luka .sidebar {
+    padding-top: 100px;
+  }
+
+  body.theme-luka .image.avatar {
+    margin-bottom: 22px;
+  }
+
+  body.theme-luka .content {
+    width: 100%;
+    padding-top: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  body.theme-luka .site-name {
+    font-size: 28px;
+  }
+
+  body.theme-luka .nav-right {
+    gap: 14px;
+  }
+
+  body.theme-luka .school-mark {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+    font-size: 15px;
+  }
+
+  body.theme-luka .research-interests {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.theme-luka,
+  body.theme-luka *,
+  body.theme-luka *::before,
+  body.theme-luka *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
