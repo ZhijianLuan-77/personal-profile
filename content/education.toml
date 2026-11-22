@@ -4,6 +4,8 @@ layout = "timeline"
 
 [[items]]
 title = "鞍山市千山高级中学"
+date = "2020–2023"
+image = "/images/qianshan-emblem.png"
 content = "中考分数：364.8，高考分数：603"
 
 [[items]]
