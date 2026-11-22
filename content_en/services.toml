@@ -1,4 +1,15 @@
 type = "card"
-title = "Service & Honors"
-layout = "cards"
-items = []
+title = "Honors"
+layout = "timeline"
+
+[[items]]
+title = "Outstanding Student Scholarship"
+date = "2023–2024"
+
+[[items]]
+title = "National Scholarship"
+date = "2024–2025"
+
+[[items]]
+title = "Chun'an First-Class Scholarship"
+date = "2025–2026"

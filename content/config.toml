@@ -65,7 +65,7 @@ target = "publications"
 href = "/#publications"
 
 [[navigation]]
-title = "学术服务与荣誉"
+title = "荣誉"
 type = "page"
 target = "services"
 href = "/#services"

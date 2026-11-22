@@ -2,7 +2,7 @@
 
 The site is deployed to https://zhijianluan-77.github.io/ using GitHub Actions.
 
-Edit Chinese content in `content/` and English content in `content_en/`. Publications are shared through `content/publications.bib`; leave it empty until real publications are available. Keep empty project/service lists as `items = []`.
+Edit Chinese content in `content/` and English content in `content_en/`. Publications are shared through `content/publications.bib`; leave it empty until real publications are available. Add `ABS4` or `ABS3` to each paper's `keywords` field to place it in the corresponding group. Keep empty project lists as `items = []`.
 
 Use Node.js 22 or later. Run `npm ci` to install locked dependencies, `npm run dev` for development, and `npm run build` for a static export to `out/`.
 

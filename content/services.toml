@@ -1,4 +1,15 @@
 type = "card"
-title = "学术服务与荣誉"
-layout = "cards"
-items = []
+title = "荣誉"
+layout = "timeline"
+
+[[items]]
+title = "优秀学生奖学金"
+date = "2023–2024"
+
+[[items]]
+title = "国家奖学金"
+date = "2024–2025"
+
+[[items]]
+title = "春安一等奖学金"
+date = "2025–2026"

@@ -14,12 +14,12 @@
 | 教育与导师 | `content/education.toml` |
 | 科研项目 | `content/projects.toml` |
 | 论文 | `content/publications.bib` |
-| 服务与荣誉 | `content/services.toml` |
+| 荣誉 | `content/services.toml` |
 | 简历 | `content/cv.md` |
 | 英文资料 | `content_en/` 中的同名文件 |
 | 个人照片和校徽 | `public/images/` |
 
-论文和项目当前为空。将真实论文写入 BibTeX 文件后，搜索、年份/类型筛选、摘要和引用复制会自动可用。英文共用同一份论文数据。点赞只保存当前访客浏览器的选择，不提供公共统计。
+论文和项目当前为空。成果按 ABS4、ABS3 顺序分组，不显示搜索和筛选。将真实论文写入 BibTeX 文件时，在 `keywords` 中加入 `ABS4` 或 `ABS3`，即可放入对应分组；摘要和引用复制保持可用。英文共用同一份论文数据。点赞只保存当前访客浏览器的选择，不提供公共统计。
 
 ## 本地预览与部署
 

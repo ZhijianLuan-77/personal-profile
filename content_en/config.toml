@@ -48,7 +48,7 @@ target = "publications"
 href = "/#publications"
 
 [[navigation]]
-title = "Service & Honors"
+title = "Honors"
 type = "page"
 target = "services"
 href = "/#services"
