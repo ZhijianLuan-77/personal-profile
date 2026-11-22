@@ -173,6 +173,7 @@ button:disabled { cursor: default; }
 .record-tags { color: var(--neutral-500); font-size: 13px; }
 .records-research .record-row { display: grid; grid-template-columns: 154px minmax(0, 1fr); gap: 15px; border-bottom: 0; padding: 7px 0; }
 .records-timeline .record-row { display: grid; grid-template-columns: 123px minmax(0, 1fr) max-content; gap: 14px; align-items: start; }
+.records-timeline .record-main { grid-column: 2; }
 .records-timeline .record-detail { font-size: 14px; padding-top: 3px; }
 .records-cards .record-detail { margin-top: 7px; }
 .empty-section { min-height: 30px; }
@@ -209,7 +210,8 @@ button:disabled { cursor: default; }
   .profile-heading { gap: 12px; }
   .profile-identity h1 { font-size: 25px; }
   .records-timeline .record-row { grid-template-columns: 112px minmax(0, 1fr); gap: 8px 12px; }
-  .records-timeline .record-detail { grid-column: 2; margin-left: 46px; padding-top: 0; }
+  .records-timeline .record-detail { grid-column: 2; padding-top: 0; }
+  .records-timeline .record-row:has(.record-logo) .record-detail { margin-left: 46px; }
 }
 @media (max-width: 780px) {
   .home-layout { grid-template-columns: 1fr; gap: 34px; }
@@ -242,7 +244,8 @@ button:disabled { cursor: default; }
   .section-heading { font-size: 20px; }
   .records-research .record-row { grid-template-columns: 1fr; gap: 3px; padding: 8px 0; }
   .records-timeline .record-row { grid-template-columns: 1fr; gap: 8px; padding-block: 16px; }
-  .records-timeline .record-detail { grid-column: 1; margin-left: 46px; }
+  .records-timeline .record-main { grid-column: 1; }
+  .records-timeline .record-detail { grid-column: 1; }
   .record-date { padding: 0; }
   .footer-inner { flex-direction: column; justify-content: center; gap: 3px; }
   .back-to-top { right: 16px; bottom: 16px; }

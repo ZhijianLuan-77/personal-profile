@@ -3,6 +3,10 @@ title = "Education"
 layout = "timeline"
 
 [[items]]
+title = "Anshan Qianshan Senior High School"
+content = "High school entrance exam: 364.8; Gaokao: 603"
+
+[[items]]
 title = "Dalian Maritime University"
 subtitle = "College of Transportation Engineering · Undergraduate"
 date = "2023–2027"

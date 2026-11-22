@@ -3,6 +3,10 @@ title = "教育经历"
 layout = "timeline"
 
 [[items]]
+title = "鞍山市千山高级中学"
+content = "中考分数：364.8，高考分数：603"
+
+[[items]]
 title = "大连海事大学"
 subtitle = "交通运输工程学院 · 本科在读"
 date = "2023–2027"
