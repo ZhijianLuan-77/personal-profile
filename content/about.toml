@@ -1,0 +1,11 @@
+type = "about"
+title = "简介"
+
+[profile]
+research_interests = ["组合优化", "数学规划与分解", "路径规划与调度"]
+
+[[sections]]
+id = "about"
+type = "markdown"
+source = "bio.md"
+title = "简介"

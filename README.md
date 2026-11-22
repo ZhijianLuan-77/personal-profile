@@ -1,32 +1,30 @@
 # 栾智健 · Zhijian Luan
 
-基于 [Luka Homepage Template](https://github.com/wzsyyh/luka-homepage-template) 的中文个人主页。纯静态页面，无需安装依赖或构建。
+个人学术主页：[zhijianluan-77.github.io](https://zhijianluan-77.github.io/)。中文默认，可切换英文、浅色、深色与护眼模式。
 
-目标网址：[https://zhijianluan-77.github.io/](https://zhijianluan-77.github.io/)（完成 GitHub Pages 配置后生效）。
+布局参考 [Guang Yang 的主页](https://ntdxyg.github.io/)，基于 [PRISM](https://github.com/xyjoey/PRISM) 的内容配置、论文解析和静态导出功能实现。源码使用 [MIT 许可证](LICENSE)。
 
-## 发布
+## 更新资料
 
-1. 将本目录的网站文件上传至公开仓库 `ZhijianLuan-77/ZhijianLuan-77.github.io` 的 `main` 分支。
-2. 打开仓库 **Settings → Pages**。
-3. 在 **Build and deployment** 中选择 **Deploy from a branch**，分支选 **main**，文件夹选 **/ (root)**，保存。
-4. 等待部署完成后，通过上述网址访问。
+| 内容 | 文件 |
+| --- | --- |
+| 姓名、身份、邮箱、导航、语言 | `content/config.toml` |
+| 简介 | `content/bio.md` |
+| 研究兴趣 | `content/research.toml` |
+| 教育与导师 | `content/education.toml` |
+| 科研项目 | `content/projects.toml` |
+| 论文 | `content/publications.bib` |
+| 服务与荣誉 | `content/services.toml` |
+| 简历 | `content/cv.md` |
+| 英文资料 | `content_en/` 中的同名文件 |
+| 个人照片和校徽 | `public/images/` |
 
-保留根目录的 `.nojekyll` 文件。[GitHub Pages 配置说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+论文和项目当前为空。将真实论文写入 BibTeX 文件后，搜索、年份/类型筛选、摘要和引用复制会自动可用。英文共用同一份论文数据。点赞只保存当前访客浏览器的选择，不提供公共统计。
 
-## 更新内容
+## 本地预览与部署
 
-- `index.html`：个人简介、教育经历、邮箱和项目。
-- `assets/img/avatar-photo.png`：个人照片，页面按 1:1 比例居中裁剪为圆形头像；原始照片保持不变。
-- `assets/img/dlmu-emblem.svg`、`assets/img/hust-emblem.png`：两校官方网站提供的校徽，等比显示。
-- `assets/css/personal.css`：中文字体、纯白浅色背景、头像裁剪位置及手机显示细节。
-- `assets/js/theme.js`：深色模式切换与偏好保存。
-- 项目栏目按当前要求留空，后续可直接在 `id="projects"` 的 `section-body` 中加入内容。
+需要 Node.js 22 或以上版本。首次使用运行 `npm ci`，然后运行 `npm run dev`。正式构建使用 `npm run build`，静态页面输出到 `out/`。
 
-页面标明华中科技大学研究生阶段为推免录取，2027–2030 为预计就读时间。
+仓库通过 [GitHub Actions](.github/workflows/deploy.yml) 自动部署：修改资料并提交到 `main` 后，等待工作流成功即可，无需手动上传编译文件。Pages 的来源设置为 **GitHub Actions**。
 
-## 模板与许可
-
-沿用 Luka Homepage Template 的侧栏布局，并采用纯白浅色背景。原模板样式取自提交 `41cba0881dd0911624f3006a593120e071676686`。
-
-原模板许可完整保留于 [LICENSE.md](LICENSE.md)。
-
+详见 [中文维护与部署指南](docs/deployment_cn.md)。

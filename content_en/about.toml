@@ -1,0 +1,11 @@
+type = "about"
+title = "About"
+
+[profile]
+research_interests = ["Combinatorial Optimization", "Mathematical Programming and Decomposition", "Routing and Scheduling"]
+
+[[sections]]
+id = "about"
+type = "markdown"
+source = "bio.md"
+title = "About"

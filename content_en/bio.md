@@ -1,0 +1,1 @@
+I am interested in **optimization methods for combinatorial problems**, particularly mathematical programming, decomposition algorithms, and heuristic methods. My recent research practice involves port scheduling and marine debris collection, with a focus on modeling and solving resource allocation, routing, and task scheduling problems.

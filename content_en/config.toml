@@ -1,0 +1,54 @@
+[site]
+title = "Zhijian Luan"
+description = "Personal website of Zhijian Luan, an undergraduate at Dalian Maritime University interested in combinatorial optimization, mathematical programming, and decomposition algorithms."
+favicon = "/favicon.svg"
+url = "https://zhijianluan-77.github.io"
+last_updated = "November 22, 2026"
+
+[author]
+name = "Zhijian Luan"
+english_name = "Zhijian Luan"
+title = "Undergraduate"
+institution = "Dalian Maritime University"
+department = "College of Transportation Engineering"
+avatar = "/images/avatar-photo.png"
+
+[social]
+email = "luanzhijian2005@163.com"
+github = "https://github.com/ZhijianLuan-77"
+
+[[navigation]]
+title = "About"
+type = "page"
+target = "about"
+href = "/"
+
+[[navigation]]
+title = "Research Interests"
+type = "page"
+target = "research"
+href = "/#research"
+
+[[navigation]]
+title = "Education"
+type = "page"
+target = "education"
+href = "/#education"
+
+[[navigation]]
+title = "Research Projects"
+type = "page"
+target = "projects"
+href = "/#projects"
+
+[[navigation]]
+title = "Selected Publications"
+type = "page"
+target = "publications"
+href = "/#publications"
+
+[[navigation]]
+title = "Service & Honors"
+type = "page"
+target = "services"
+href = "/#services"

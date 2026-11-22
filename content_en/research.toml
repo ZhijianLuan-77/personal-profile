@@ -1,0 +1,15 @@
+type = "card"
+title = "Research Interests"
+layout = "research"
+
+[[items]]
+title = "Combinatorial Optimization"
+content = "I am interested in mathematical models for discrete decision problems and optimization methods for resource allocation and combinatorial structures."
+
+[[items]]
+title = "Mathematical Programming and Decomposition"
+content = "I explore mathematical programming, decomposition algorithms, and heuristics, with an interest in using problem structure to improve solution methods."
+
+[[items]]
+title = "Routing and Scheduling"
+content = "I study decisions that connect routing, task scheduling, and resource allocation, with applications in port operations and marine debris cleanup."
