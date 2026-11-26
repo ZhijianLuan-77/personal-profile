@@ -170,6 +170,8 @@ button:disabled { cursor: default; }
 .record-detail { color: var(--neutral-600); font-size: 15px; }
 .record-detail p { margin: 0; }
 .record-detail a { white-space: nowrap; }
+#education .record-detail a { color: #0066cc; }
+.dark #education .record-detail a { color: #8dbbe0; }
 .record-tags { color: var(--neutral-500); font-size: 13px; }
 .records-research .record-row { display: grid; grid-template-columns: 154px minmax(0, 1fr); gap: 15px; border-bottom: 0; padding: 7px 0; }
 .records-timeline .record-row { display: grid; grid-template-columns: 123px minmax(0, 1fr) max-content; gap: 14px; align-items: start; }
