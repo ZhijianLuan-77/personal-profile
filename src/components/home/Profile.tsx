@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Check, Clock3, Copy, FileText, Github, Heart, Mail } from 'lucide-react';
+import { Check, Clock3, Copy, Eye, FileText, Github, Heart, Mail } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
@@ -29,6 +29,14 @@ export default function Profile({ author, social, features }: ProfileProps) {
     update();
     const timer = setInterval(update, 60000);
     return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+    script.async = true;
+    document.body.appendChild(script);
+    return () => script.remove();
   }, []);
 
   useEffect(() => {
@@ -88,6 +96,10 @@ export default function Profile({ author, social, features }: ProfileProps) {
         {features.enable_likes && <button type="button" onClick={toggleLike} aria-pressed={liked} className={'like-button' + (liked ? ' is-liked' : '')}>
           <Heart size={14} fill={liked ? 'currentColor' : 'none'} aria-hidden="true" />{liked ? (zh ? '已喜欢' : 'Liked') : (zh ? '喜欢' : 'Like')}
         </button>}
+        <span className="profile-views" role="status">
+          <Eye size={14} aria-hidden="true" />
+          <span>{zh ? '浏览次数：' : 'Views: '}<span id="busuanzi_value_site_pv">--</span>{zh ? ' 次' : ''}</span>
+        </span>
       </div>
     </div>
   );

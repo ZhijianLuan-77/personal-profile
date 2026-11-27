@@ -145,8 +145,9 @@ button:disabled { cursor: default; }
 .email-row a { min-width: 0; font-size: 12.5px; word-break: break-all; }
 .copy-email { padding: 5px 2px; border: 0; background: transparent; color: var(--neutral-500); flex-shrink: 0; margin-left: auto; }
 .contact-panel .copy-feedback { min-height: 20px; margin: 3px 0 0; font-size: 12px; color: var(--accent); }
-.profile-bottom { border-top: 1px solid var(--neutral-200); margin-top: 18px; padding-top: 13px; display: flex; align-items: center; justify-content: space-between; gap: 6px; color: var(--neutral-500); font-size: 12px; }
-.profile-clock, .like-button { display: inline-flex; align-items: center; gap: 6px; }
+.profile-bottom { border-top: 1px solid var(--neutral-200); margin-top: 18px; padding-top: 13px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; color: var(--neutral-500); font-size: 12px; }
+.profile-clock, .like-button, .profile-views { display: inline-flex; align-items: center; gap: 6px; }
+.profile-views { flex-basis: 100%; }
 .like-button { border: 0; background: none; color: var(--neutral-500); padding: 3px 0; font-size: 12px; white-space: nowrap; }
 .like-button.is-liked { color: var(--accent); }
 .home-content { min-width: 0; }
