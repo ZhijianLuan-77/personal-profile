@@ -5,7 +5,7 @@
 ## 只更新个人资料
 
 1. 在 GitHub 仓库中打开 `content/` 的对应文件并编辑。中文放在 `content/`，英文放在 `content_en/`。
-2. 论文使用 `content/publications.bib`；没有论文时保持文件为空。有论文时，在 `keywords` 中加入 `ABS4` 或 `ABS3`，按对应分组展示。项目和荣誉没有资料时保留 `items = []`。
+2. 论文使用 `content/publications.bib`；没有论文时保持文件为空。论文直接按列表展示；`keywords` 中的 `ABS4` 或 `ABS3` 仅用于引文中的评级信息。项目和荣誉没有资料时保留 `items = []`。
 3. 修改后提交到 `main`，在 Actions 页面查看 **Deploy personal homepage**。成功后刷新网站。
 
 ## 本地修改界面

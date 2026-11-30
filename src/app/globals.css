@@ -182,11 +182,9 @@ button:disabled { cursor: default; }
 .records-cards .record-detail { margin-top: 7px; }
 .empty-section { min-height: 30px; }
 .publications-shell { min-width: 0; }
-.publication-rank { margin-top: 22px; }
-.publication-rank-title { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--accent); }
 .publication-results { min-height: 32px; }
 .publication-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; border-bottom: 1px solid var(--neutral-200) !important; padding: 20px 0 !important; background: transparent !important; }
-.publication-card :is(h3, h4) { font-family: var(--font-serif); line-height: 1.6; }
+.publication-card :is(h2, h3) { font-family: var(--font-serif); line-height: 1.6; }
 .publication-card:last-child { border-bottom: 0 !important; }
 .publication-citation { color: var(--foreground); font-family: "Times New Roman", "Noto Serif CJK SC", "Songti SC", SimSun, serif; font-size: 15px; line-height: 1.85; }
 .publication-citation .publication-title { display: inline; margin: 0; font: inherit; }
