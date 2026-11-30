@@ -188,8 +188,10 @@ button:disabled { cursor: default; }
 .publication-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; border-bottom: 1px solid var(--neutral-200) !important; padding: 20px 0 !important; background: transparent !important; }
 .publication-card :is(h3, h4) { font-family: var(--font-serif); line-height: 1.6; }
 .publication-card:last-child { border-bottom: 0 !important; }
-.publication-copy-status { display: inline-block; margin-left: 8px; font-size: 13px; color: var(--accent); }
-.publications-shell pre { overflow-wrap: anywhere; padding-right: 26px; }
+.publication-citation { color: var(--foreground); font-family: "Times New Roman", "Noto Serif CJK SC", "Songti SC", SimSun, serif; font-size: 15px; line-height: 1.85; }
+.publication-citation .publication-title { display: inline; margin: 0; font: inherit; }
+.publication-venue { font-weight: 700; font-style: italic; text-decoration: underline; text-underline-offset: 2px; }
+.publication-actions { margin-top: 8px; }
 .standalone-page { max-width: 900px; margin: 0 auto; padding: 10px 24px 50px; }
 .text-page { min-width: 0; }
 .text-page-content { color: var(--neutral-700); }

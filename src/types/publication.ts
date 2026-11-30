@@ -39,7 +39,7 @@ export interface Publication {
   tags: string[];
   keywords?: string[];
   type: PublicationType;
-  status: PublicationStatus;
+  status?: PublicationStatus;
   citations?: number;
   impactFactor?: number;
   quartile?: 'Q1' | 'Q2' | 'Q3' | 'Q4';

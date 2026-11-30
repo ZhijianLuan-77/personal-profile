@@ -3,11 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import {
-    BookOpenIcon,
-    ClipboardDocumentIcon,
-    DocumentTextIcon
-} from '@heroicons/react/24/outline';
+import { DocumentTextIcon } from '@heroicons/react/24/outline';
 import { Publication } from '@/types/publication';
 import { PublicationPageConfig } from '@/types/page';
 import { cn } from '@/lib/utils';
@@ -21,22 +17,20 @@ interface PublicationsListProps {
     embedded?: boolean;
 }
 
+function formatAuthorName(name: string): string {
+    const parts = name.trim().split(/\s+/);
+    if (parts.length < 2) return name;
+    const surname = parts.pop();
+    const initials = parts.flatMap(part => part.split('-')).map(part => part[0]).join(' ');
+    return `${surname} ${initials}`;
+}
+
 export default function PublicationsList({ config, publications, embedded = false }: PublicationsListProps) {
     const messages = useMessages();
     const zh = useLocaleStore(state => state.locale).startsWith('zh');
     const Heading = embedded ? 'h2' : 'h1';
     const GroupHeading = embedded ? 'h3' : 'h2';
     const PaperHeading = embedded ? 'h4' : 'h3';
-    const [copyFeedback, setCopyFeedback] = useState<{ id: string; text: string } | null>(null);
-    async function copyCitation(publication: Publication) {
-        try {
-            await navigator.clipboard.writeText(publication.bibtex || '');
-            setCopyFeedback({ id: publication.id, text: zh ? '引用已复制' : 'Citation copied' });
-        } catch {
-            setCopyFeedback({ id: publication.id, text: zh ? '复制失败，请选中文字复制。' : 'Copy failed. Please select the citation to copy.' });
-        }
-    }
-    const [expandedBibtexId, setExpandedBibtexId] = useState<string | null>(null);
     const [expandedAbstractId, setExpandedAbstractId] = useState<string | null>(null);
     const publicationGroups = ['ABS4', 'ABS3'].map(name => ({
         name,
@@ -89,33 +83,32 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             </div>
                                         )}
                                         <div className="flex-grow">
-                                            <PaperHeading className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary mb-2 leading-tight`}>
-                                                <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
-                                            </PaperHeading>
-                                            <p className={`${embedded ? "text-sm" : "text-base"} text-neutral-600 dark:text-neutral-400 mb-2`}>
+                                            <div className="publication-citation">
+                                                {index + 1}.{' '}
                                                 {pub.authors.map((author, idx) => (
                                                     <span key={idx}>
-                                                        <span className={`${author.isHighlighted ? 'font-semibold text-accent' : ''} ${author.isCoAuthor ? `underline underline-offset-4 ${author.isHighlighted ? 'decoration-accent' : 'decoration-neutral-400'}` : ''}`}>
-                                                            {author.name}
+                                                        <span className={`${author.isHighlighted ? 'font-bold underline underline-offset-2' : ''} ${author.isCoAuthor && !author.isHighlighted ? 'underline underline-offset-4 decoration-neutral-400' : ''}`}>
+                                                            {formatAuthorName(author.name)}
                                                         </span>
                                                         {author.isCorresponding && (
                                                             <sup className={`ml-0 ${author.isHighlighted ? 'text-accent' : 'text-neutral-600 dark:text-neutral-400'}`}>†</sup>
                                                         )}
-                                                        {idx < pub.authors.length - 1 && ', '}
+                                                        {idx < pub.authors.length - 1 ? ', ' : '. '}
                                                     </span>
                                                 ))}
-                                            </p>
-                                            <p className="text-sm font-medium text-neutral-800 dark:text-neutral-600 mb-3">
-                                                {pub.journal || pub.conference} {pub.year}
-                                            </p>
+                                                <PaperHeading className="publication-title">
+                                                    <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
+                                                </PaperHeading>
+                                                {pub.journal ? '[J]. ' : '. '}
+                                                <span className="publication-venue">{pub.journal || pub.conference}</span>
+                                                {pub.year > 0 && `, ${pub.year}`}
+                                                {pub.volume && `, ${pub.volume}${pub.issue ? `(${pub.issue})` : ''}`}
+                                                {pub.pages && `: ${pub.pages.replace(/--/g, '–')}`}
+                                                {'. '}
+                                                ({pub.description ? `${pub.description}, ` : ''}{group.name.replace('ABS', 'ABS ')}{zh ? '星' : ''})
+                                            </div>
 
-                                            {pub.description && (
-                                                <p className="text-sm text-neutral-600 dark:text-neutral-500 mb-4 line-clamp-3">
-                                                    {pub.description}
-                                                </p>
-                                            )}
-
-                                            <div className="flex flex-wrap gap-2 mt-auto">
+                                            {(pub.doi || pub.code || pub.abstract) && <div className="publication-actions flex flex-wrap gap-2">
                                                 {pub.doi && (
                                                     <a
                                                         href={`https://doi.org/${pub.doi}`}
@@ -150,21 +143,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                         {messages.publications.abstract}
                                                     </button>
                                                 )}
-                                                {pub.bibtex && (
-                                                    <button
-                                                        onClick={() => setExpandedBibtexId(expandedBibtexId === pub.id ? null : pub.id)}
-                                                        className={cn(
-                                                            "inline-flex items-center px-3 py-1 rounded-md text-xs font-medium transition-colors",
-                                                            expandedBibtexId === pub.id
-                                                                ? "bg-accent text-white"
-                                                                : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white"
-                                                        )}
-                                                    >
-                                                        <BookOpenIcon className="h-3 w-3 mr-1.5" />
-                                                        {messages.publications.bibtex}
-                                                    </button>
-                                                )}
-                                            </div>
+                                            </div>}
 
                                             <AnimatePresence>
                                                 {expandedAbstractId === pub.id && pub.abstract ? (
@@ -179,30 +158,6 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                             <p className="text-sm text-neutral-600 dark:text-neutral-500 leading-relaxed">
                                                                 {pub.abstract}
                                                             </p>
-                                                        </div>
-                                                    </motion.div>
-                                                ) : null}
-                                                {expandedBibtexId === pub.id && pub.bibtex ? (
-                                                    <motion.div
-                                                        key="bibtex"
-                                                        initial={{ opacity: 0, height: 0 }}
-                                                        animate={{ opacity: 1, height: 'auto' }}
-                                                        exit={{ opacity: 0, height: 0 }}
-                                                        className="overflow-hidden mt-4"
-                                                    >
-                                                        <div className="relative bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 border border-neutral-200 dark:border-neutral-700">
-                                                            <pre className="text-xs text-neutral-600 dark:text-neutral-500 overflow-x-auto whitespace-pre-wrap font-mono">
-                                                                {pub.bibtex}
-                                                            </pre>
-                                                            <button
-                                                                onClick={() => copyCitation(pub)}
-                                                                aria-label={messages.common.copyToClipboard}
-                                                                className="absolute top-2 right-2 p-1.5 rounded-md bg-white dark:bg-neutral-700 text-neutral-500 hover:text-accent shadow-sm border border-neutral-200 dark:border-neutral-600 transition-colors"
-                                                                title={messages.common.copyToClipboard}
-                                                            >
-                                                                <ClipboardDocumentIcon className="h-4 w-4" />
-                                                            </button>
-                                                            {copyFeedback?.id === pub.id && <span role="status" className="publication-copy-status">{copyFeedback.text}</span>}
                                                         </div>
                                                     </motion.div>
                                                 ) : null}
