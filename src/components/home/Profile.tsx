@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Check, Clock3, Copy, Eye, FileText, Github, Heart, Mail } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
 import { useLocaleStore } from '@/lib/stores/localeStore';
+import { withBasePath } from '@/lib/sitePath';
 
 interface ProfileProps {
   author: SiteConfig['author'];
@@ -61,7 +62,7 @@ export default function Profile({ author, social, features }: ProfileProps) {
   return (
     <div className="profile-panel">
       <div className="profile-heading">
-        <div className="profile-photo"><Image src={author.avatar} alt={author.name} width={216} height={270} className="profile-photo-image" priority /></div>
+        <div className="profile-photo"><Image src={withBasePath(author.avatar)} alt={author.name} width={216} height={270} className="profile-photo-image" priority /></div>
         <div className="profile-identity">
           <h1>{author.name}</h1>
           {author.english_name && author.english_name !== author.name && <p className="profile-english" lang="en">{author.english_name}</p>}

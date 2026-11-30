@@ -1,6 +1,6 @@
 # 栾智健 · Zhijian Luan
 
-个人学术主页：[zhijianluan-77.github.io](https://zhijianluan-77.github.io/)。中文默认，可切换英文、浅色、深色与护眼模式。
+个人学术主页：[栾智健 · Zhijian Luan](https://zhijianluan-77.github.io/personal-profile/)。仓库名为 `personal-profile`（个人简介）。中文默认，可切换英文、浅色、深色与护眼模式。
 
 布局参考 [Guang Yang 的主页](https://ntdxyg.github.io/)，基于 [PRISM](https://github.com/xyjoey/PRISM) 的内容配置、论文解析和静态导出功能实现。源码使用 [MIT 许可证](LICENSE)。
 
@@ -23,7 +23,7 @@
 
 ## 本地预览与部署
 
-需要 Node.js 22 或以上版本。首次使用运行 `npm ci`，然后运行 `npm run dev`。正式构建使用 `npm run build`，静态页面输出到 `out/`。
+需要 Node.js 22 或以上版本。首次使用运行 `npm ci`，然后运行 `npm run dev`，访问 `http://localhost:3000/personal-profile/`。正式构建使用 `npm run build`，静态页面输出到 `out/`。
 
 仓库通过 [GitHub Actions](.github/workflows/deploy.yml) 自动部署：修改资料并提交到 `main` 后，等待工作流成功即可，无需手动上传编译文件。Pages 的来源设置为 **GitHub Actions**。
 

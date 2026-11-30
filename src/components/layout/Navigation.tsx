@@ -56,7 +56,7 @@ export default function Navigation({ items, siteTitle, enableOnePageMode, i18n, 
       <div className="header-inner">
         <Link href="/" className="site-brand" onClick={() => setOpen(false)}>{title}</Link>
         <nav className="desktop-navigation" aria-label={zh ? '主导航' : 'Main navigation'}>
-          {links.map(item => <a key={item.target} href={href(item)} aria-current={active === item.target ? 'location' : undefined}>{item.title}</a>)}
+          {links.map(item => <Link key={item.target} href={href(item)} aria-current={active === item.target ? 'location' : undefined}>{item.title}</Link>)}
         </nav>
         <div className="header-controls">
           <LanguageToggle i18n={i18n} />
@@ -67,7 +67,7 @@ export default function Navigation({ items, siteTitle, enableOnePageMode, i18n, 
         </div>
       </div>
       <nav id="mobile-navigation" className="mobile-navigation" hidden={!open} aria-label={zh ? '手机导航' : 'Mobile navigation'}>
-        {links.map(item => <a key={item.target} href={href(item)} onClick={() => setOpen(false)}>{item.title}</a>)}
+        {links.map(item => <Link key={item.target} href={href(item)} onClick={() => setOpen(false)}>{item.title}</Link>)}
       </nav>
     </header>
   );

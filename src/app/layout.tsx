@@ -8,6 +8,7 @@ import BackToTop from '@/components/ui/BackToTop';
 import { getConfig } from '@/lib/config';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 import type { SiteConfig } from '@/lib/config';
+import { withBasePath } from '@/lib/sitePath';
 
 export async function generateMetadata(): Promise<Metadata> {
   const config = getConfig();
@@ -20,13 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${config.site.title}`,
     },
     description: config.site.description,
-    metadataBase: new URL(config.site.url || 'https://zhijianluan-77.github.io'),
+    metadataBase: new URL(config.site.url || 'https://zhijianluan-77.github.io/personal-profile/'),
     keywords: [config.author.name, 'Combinatorial Optimization', 'Operations Research', config.author.institution],
     authors: [{ name: config.author.name }],
     creator: config.author.name,
     publisher: config.author.name,
     icons: {
-      icon: config.site.favicon,
+      icon: withBasePath(config.site.favicon),
     },
     openGraph: {
       type: 'website',
@@ -133,7 +134,7 @@ export default function RootLayout({
   return (
     <html lang={runtimeI18n.defaultLocale} className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <link rel="icon" href={config.site.favicon} type="image/svg+xml" />
+        <link rel="icon" href={withBasePath(config.site.favicon)} type="image/svg+xml" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
