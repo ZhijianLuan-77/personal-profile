@@ -1,6 +1,6 @@
 type = "card"
 title = "荣誉"
-layout = "timeline"
+layout = "numbered"
 
 [[items]]
 title = "优秀学生奖学金"

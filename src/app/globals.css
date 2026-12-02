@@ -180,6 +180,12 @@ button:disabled { cursor: default; }
 .records-timeline .record-main { grid-column: 2; }
 .records-timeline .record-detail { font-size: 14px; padding-top: 3px; }
 .records-cards .record-detail { margin-top: 7px; }
+.honors-list { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0 0 0 14px; color: var(--neutral-600); font-size: 16px; line-height: 1.8; }
+.honor-item { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px; }
+.honor-number { color: var(--neutral-500); }
+.honor-text { min-width: 0; font-weight: 400; }
+.honor-text a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.honor-date { white-space: nowrap; }
 .empty-section { min-height: 30px; }
 .publications-shell { min-width: 0; }
 .publication-results { min-height: 32px; }

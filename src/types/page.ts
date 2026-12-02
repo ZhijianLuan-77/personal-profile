@@ -26,6 +26,6 @@ export interface CardItem {
 
 export interface CardPageConfig extends BasePageConfig {
     type: 'card';
-    layout?: 'research' | 'timeline' | 'cards';
+    layout?: 'research' | 'timeline' | 'cards' | 'numbered';
     items: CardItem[];
 }
