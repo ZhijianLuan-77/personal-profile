@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
 import BackToTop from '@/components/ui/BackToTop';
+import CursorTrail from '@/components/ui/CursorTrail';
 import { getConfig } from '@/lib/config';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 import type { SiteConfig } from '@/lib/config';
@@ -184,6 +185,7 @@ export default function RootLayout({
               authorName={config.author.english_name || config.author.name}
             />
             <BackToTop />
+            <CursorTrail />
           </LocaleProvider>
         </ThemeProvider>
       </body>
