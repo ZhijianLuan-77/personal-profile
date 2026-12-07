@@ -16,17 +16,15 @@ interface NavigationProps {
   enableOnePageMode?: boolean;
   i18n: I18nRuntimeConfig;
   itemsByLocale?: Record<string, SiteConfig['navigation']>;
-  siteTitleByLocale?: Record<string, string>;
 }
 
-export default function Navigation({ items, siteTitle, enableOnePageMode, i18n, itemsByLocale, siteTitleByLocale }: NavigationProps) {
+export default function Navigation({ items, siteTitle, enableOnePageMode, i18n, itemsByLocale }: NavigationProps) {
   const pathname = usePathname();
   const locale = useLocaleStore(state => state.locale);
   const zh = locale.startsWith('zh');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
   const links = (itemsByLocale?.[locale] || items).filter(item => item.target !== 'about');
-  const title = siteTitleByLocale?.[locale] || siteTitle;
 
   useEffect(() => {
     const update = () => {
@@ -54,7 +52,7 @@ export default function Navigation({ items, siteTitle, enableOnePageMode, i18n, 
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link href="/" className="site-brand" onClick={() => setOpen(false)}>{title}</Link>
+        <Link href="/" className="site-brand" lang="zh" onClick={() => setOpen(false)}>{siteTitle}</Link>
         <nav className="desktop-navigation" aria-label={zh ? '主导航' : 'Main navigation'}>
           {links.map(item => <Link key={item.target} href={href(item)} aria-current={active === item.target ? 'location' : undefined}>{item.title}</Link>)}
         </nav>

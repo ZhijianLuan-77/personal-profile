@@ -96,23 +96,19 @@ function buildLocalizedConfigMaps(
   locales: string[]
 ): {
   navigationByLocale: Record<string, SiteConfig['navigation']>;
-  siteTitleByLocale: Record<string, string>;
   lastUpdatedByLocale: Record<string, string | undefined>;
 } {
   const navigationByLocale: Record<string, SiteConfig['navigation']> = {};
-  const siteTitleByLocale: Record<string, string> = {};
   const lastUpdatedByLocale: Record<string, string | undefined> = {};
 
   for (const locale of locales) {
     const localizedConfig = getConfig(locale);
     navigationByLocale[locale] = localizedConfig.navigation;
-    siteTitleByLocale[locale] = localizedConfig.author.name;
     lastUpdatedByLocale[locale] = localizedConfig.site.last_updated;
   }
 
   return {
     navigationByLocale,
-    siteTitleByLocale,
     lastUpdatedByLocale,
   };
 }
@@ -128,7 +124,6 @@ export default function RootLayout({
 
   const {
     navigationByLocale,
-    siteTitleByLocale,
     lastUpdatedByLocale,
   } = buildLocalizedConfigMaps(targetLocales);
 
@@ -169,11 +164,10 @@ export default function RootLayout({
           <LocaleProvider config={runtimeI18n}>
             <Navigation
               items={config.navigation}
-              siteTitle={config.author.name}
+              siteTitle="悟已往之不谏，知来者之可追"
               enableOnePageMode={config.features.enable_one_page_mode}
               i18n={runtimeI18n}
               itemsByLocale={navigationByLocale}
-              siteTitleByLocale={siteTitleByLocale}
             />
             <main id="content" className="site-main" tabIndex={-1}>
               {children}
