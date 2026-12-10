@@ -189,10 +189,10 @@ button:disabled { cursor: default; }
 .empty-section { min-height: 30px; }
 .publications-shell { min-width: 0; }
 .publication-results { min-height: 32px; }
-.publication-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; border-bottom: 1px solid var(--neutral-200) !important; padding: 20px 0 !important; background: transparent !important; }
+.publication-card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; border-bottom: 1px solid var(--neutral-200) !important; padding: 8px 0 !important; background: transparent !important; }
 .publication-card :is(h2, h3) { font-family: var(--font-serif); line-height: 1.6; }
 .publication-card:last-child { border-bottom: 0 !important; }
-.publication-citation { color: var(--foreground); font-family: "Times New Roman", "Noto Serif CJK SC", "Songti SC", SimSun, serif; font-size: 15px; line-height: 1.85; }
+.publication-citation { color: var(--foreground); font-family: "Times New Roman", "Noto Serif CJK SC", "Songti SC", SimSun, serif; font-size: 15px; line-height: 1.7; text-indent: 2em; }
 .publication-citation .publication-title { display: inline; margin: 0; font: inherit; }
 .publication-venue { font-weight: 700; font-style: italic; text-decoration: underline; text-underline-offset: 2px; }
 .publication-actions { margin-top: 8px; }
